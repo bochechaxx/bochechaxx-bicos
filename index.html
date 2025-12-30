@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BOCHECHAXX BICOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .login-box {
+            background: white;
+            padding: 45px 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo h1 {
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo .highlight {
+            color: #764ba2;
+        }
+        
+        .logo p {
+            color: #718096;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .input-group label::before {
+            content: '👤';
+            font-size: 16px;
+        }
+        
+        .input-group:nth-child(2) label::before {
+            content: '🔒';
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #764ba2;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.15);
+        }
+        
+        .input-group input::placeholder {
+            color: #a0aec0;
+        }
+        
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #718096;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        
+        .toggle-password:hover {
+            color: #764ba2;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .submit-btn:hover::after {
+            left: 100%;
+        }
+        
+        .register {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+            font-size: 15px;
+        }
+        
+        .register a {
+            color: #764ba2;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 6px;
+        }
+        
+        .register a:hover {
+            color: #5a3d7e;
+            background: rgba(118, 75, 162, 0.1);
+            text-decoration: none;
+        }
+        
+        /* Alertas */
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 2px solid #9ae6b4;
+        }
+        
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #fc8181;
+        }
+        
+        /* Responsivo */
+        @media (max-width: 480px) {
+            .login-box {
+                padding: 35px 25px;
+            }
+            
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .submit-btn {
+                padding: 16px;
+            }
+        }
+        
+        /* Animações */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1><span class="highlight">BOCHECHAXX</span> BICOS</h1>
+                <p>Acesse sua conta para continuar</p>
+            </div>
+            
+            <div id="alert" class="alert"></div>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" placeholder="Digite seu usuário" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" placeholder="Digite sua senha" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Entrar no Sistema</button>
+            </form>
+            
+            <div class="register">
+                Não possui uma conta? <a href="cadastro.html" id="registerLink">Cadastre-se agora</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== SISTEMA DE LOGIN 100% FUNCIONAL ==========
+        
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+        const alertDiv = document.getElementById('alert');
+        
+        // Mostrar/ocultar senha
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+            passwordInput.focus();
+        });
+        
+        // Mostrar alerta
+        function showAlert(message, type = 'success') {
+            alertDiv.textContent = message;
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Função SIMPLES de login que FUNCIONA
+        function fazerLogin(username, password) {
+            console.log('🔐 Tentando login:', username);
+            
+            // 1. Buscar usuários
+            const usuariosJSON = localStorage.getItem('bochechaxx_users');
+            
+            if (!usuariosJSON) {
+                console.log('❌ Nenhum usuário cadastrado');
+                return false;
+            }
+            
+            try {
+                // 2. Converter para array
+                const usuarios = JSON.parse(usuariosJSON);
+                
+                // 3. Procurar EXATAMENTE igual
+                for (let i = 0; i < usuarios.length; i++) {
+                    const usuario = usuarios[i];
+                    
+                    // Comparação EXATA
+                    if (usuario.username === username && usuario.password === password) {
+                        console.log('✅ Login válido para:', usuario.username);
+                        return usuario;
+                    }
+                }
+                
+                console.log('❌ Credenciais inválidas');
+                return false;
+                
+            } catch (error) {
+                console.log('❌ Erro:', error);
+                return false;
+            }
+        }
+        
+        // Formulário de login - VERSÃO SIMPLES QUE FUNCIONA
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+            
+            // Validações
+            if (!username || !password) {
+                showAlert('⚠️ Preencha todos os campos!', 'error');
+                return;
+            }
+            
+            // Tentar login
+            const usuario = fazerLogin(username, password);
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            // Mostrar loading
+            submitBtn.textContent = 'Acessando...';
+            submitBtn.disabled = true;
+            
+            // Pequeno delay
+            setTimeout(() => {
+                if (usuario) {
+                    // ✅ LOGIN BEM-SUCEDIDO
+                    
+                    // Salvar sessão COMPLETA
+                    const sessaoUsuario = {
+                        id: usuario.id,
+                        username: usuario.username,
+                        nome: usuario.username, // Usa username como nome
+                        dataCadastro: usuario.dataCadastro
+                    };
+                    
+                    console.log('💾 Salvando sessão:', sessaoUsuario);
+                    sessionStorage.setItem('currentUser', JSON.stringify(sessaoUsuario));
+                    
+                    // Mostrar mensagem
+                    showAlert('✅ Login realizado! Redirecionando...', 'success');
+                    
+                    // Redirecionar IMEDIATAMENTE
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                    
+                } else {
+                    // ❌ LOGIN FALHOU
+                    showAlert('❌ Usuário ou senha incorretos!', 'error');
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            }, 800);
+        });
+        
+        // Foco automático
+        window.addEventListener('load', function() {
+            usernameInput.focus();
+        });
+        
+        // Tecla Enter
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                loginForm.dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>

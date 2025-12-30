@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel - BOCHECHAXX BICOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        .header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo h1 {
+            color: #2d3748;
+            font-size: 24px;
+            font-weight: 800;
+        }
+        
+        .logo .highlight {
+            color: #764ba2;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .logout-btn {
+            padding: 8px 16px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .welcome-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .welcome-section h2 {
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-section p {
+            color: #718096;
+        }
+        
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 2px solid #fc8181;
+        }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <h1><span class="highlight">BOCHECHAXX</span> BICOS</h1>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar" id="userAvatar">U</div>
+            <div>
+                <div id="userName">Usuário</div>
+                <div id="userStatus" style="font-size: 12px; color: #718096;">Status: Ativo</div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">Sair</button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div id="loginAlert" class="alert alert-error" style="display: none;">
+            ⚠️ Você precisa fazer login para acessar esta página!
+        </div>
+        
+        <div id="dashboardContent" style="display: none;">
+            <div class="welcome-section">
+                <h2>Bem-vindo ao Painel, <span id="welcomeName">Usuário</span>! 👋</h2>
+                <p>Aqui você pode gerenciar sua conta e acessar todos os recursos do sistema.</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>📊 Informações da Conta</h3>
+                    <div id="accountInfo">
+                        <p><strong>Usuário:</strong> <span id="infoUsername">-</span></p>
+                        <p><strong>Status:</strong> <span id="infoStatus">Conta Ativa</span></p>
+                        <p><strong>Data de Cadastro:</strong> <span id="infoDate">-</span></p>
+                        <p><strong>ID da Conta:</strong> <span id="infoId">-</span></p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>🚀 Funcionalidades</h3>
+                    <p>• Gerenciar seu perfil</p>
+                    <p>• Visualizar histórico</p>
+                    <p>• Configurações da conta</p>
+                    <p>• Ajuda e suporte</p>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Estatísticas</h3>
+                    <p>• Conta ativa: <strong>SIM</strong></p>
+                    <p>• Último acesso: <strong id="lastAccess">Agora</strong></p>
+                    <p>• Nível de segurança: <strong>ALTO</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // DEBUG: Verificar se usuário está logado
+        console.log('=== DASHBOARD INICIADO ===');
+        console.log('Tem sessão?', sessionStorage.getItem('currentUser') !== null);
+        
+        // Verificar se usuário está logado
+        function checkLogin() {
+            const userData = sessionStorage.getItem('currentUser');
+            
+            if (!userData) {
+                // Não está logado
+                document.getElementById('loginAlert').style.display = 'block';
+                return null;
+            }
+            
+            // Está logado
+            document.getElementById('loginAlert').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+            
+            return JSON.parse(userData);
+        }
+        
+        // Carregar informações do usuário - VERSÃO SEM EMAIL
+        function loadUserInfo(user) {
+            console.log('👤 Carregando informações do usuário:', user);
+            
+            // Avatar com primeira letra do username
+            const firstLetter = user.username.charAt(0).toUpperCase();
+            document.getElementById('userAvatar').textContent = firstLetter;
+            
+            // Nome do usuário
+            const displayName = user.nome || user.username;
+            document.getElementById('userName').textContent = displayName;
+            document.getElementById('welcomeName').textContent = displayName;
+            
+            // Status (no lugar do email)
+            document.getElementById('userStatus').textContent = 'Status: Ativo';
+            document.getElementById('infoStatus').textContent = 'Conta Ativa';
+            
+            // Usuário
+            document.getElementById('infoUsername').textContent = user.username;
+            
+            // ID
+            document.getElementById('infoId').textContent = user.id;
+            
+            // Data de cadastro formatada
+            if (user.dataCadastro) {
+                const cadastroDate = new Date(user.dataCadastro);
+                document.getElementById('infoDate').textContent = 
+                    cadastroDate.toLocaleDateString('pt-BR');
+            } else {
+                document.getElementById('infoDate').textContent = 'Não informado';
+            }
+            
+            // Atualizar último acesso
+            document.getElementById('lastAccess').textContent = 'Agora';
+        }
+        
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        });
+        
+        // Inicializar dashboard
+        window.addEventListener('load', function() {
+            const user = checkLogin();
+            
+            if (user) {
+                loadUserInfo(user);
+                console.log('✅ Dashboard carregado para:', user.username);
+            } else {
+                // Redirecionar para login após 3 segundos
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 3000);
+            }
+        });
+        
+        // Proteger contra voltar para dashboard sem login
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted || window.performance && window.performance.navigation.type === 2) {
+                // Página carregada do cache (botão voltar)
+                const user = sessionStorage.getItem('currentUser');
+                if (!user) {
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
